@@ -1,0 +1,23 @@
+{
+  "name": "leadpulse-crm",
+  "version": "1.0.0",
+  "description": "Self-hosted lead tracking CRM with cost-per-lead, ROI attribution, ad account connections, API and plugins.",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

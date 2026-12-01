@@ -1,0 +1,17 @@
+services:
+  leadpulse:
+    build: .
+    container_name: leadpulse
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      # REQUIRED: a long random string. Signs sessions and encrypts ad-account credentials.
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
+      # Public URL of this server - used to build inbound webhook URLs.
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:4000}
+    volumes:
+      - leadpulse-data:/data
+
+volumes:
+  leadpulse-data:
